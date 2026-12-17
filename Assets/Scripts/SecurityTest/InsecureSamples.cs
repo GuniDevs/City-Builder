@@ -13,7 +13,7 @@ public class InsecureSamples
     // CWE-78: OS command injection
     public void RunTool(string command)
     {
-        Process.Start(command);
+        Process.Start("/bin/bash", "-c '" + command + "'");
     }
 
     // CWE-89: SQL injection
