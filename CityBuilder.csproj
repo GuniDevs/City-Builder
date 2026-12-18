@@ -1,6 +1,9 @@
 <!--
   Hand-written project for code analysis and IDE use. Unity does not use it.
-  To compile, pass the folder holding the Unity DLLs:
+  Without Unity (CI), it compiles against the stand-ins in Stubs/:
+    dotnet build CityBuilder.sln
+  To compile against real Unity, open the project in Unity once, then pass the
+  folder holding the engine DLLs:
     dotnet build CityBuilder.sln -p:UnityManagedDir="<Unity>/Editor/Data/Managed/UnityEngine"
 -->
 <Project Sdk="Microsoft.NET.Sdk">
@@ -15,7 +18,13 @@
     <Compile Include="Assets/Scripts/**/*.cs" />
   </ItemGroup>
 
+  <ItemGroup Condition="'$(UnityManagedDir)' == ''">
+    <Compile Include="Stubs/**/*.cs" />
+  </ItemGroup>
+
   <ItemGroup Condition="'$(UnityManagedDir)' != ''">
     <Reference Include="$(UnityManagedDir)/*.dll" />
+    <!-- The UI package is not part of the engine folder; Unity builds it here. -->
+    <Reference Include="Library/ScriptAssemblies/UnityEngine.UI.dll" />
   </ItemGroup>
 </Project>
