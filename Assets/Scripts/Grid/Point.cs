@@ -11,17 +11,7 @@ public class Point
 
     public override bool Equals(object obj)
     {
-        if (obj == null)
-        {
-            return false;
-        }
-        
-        if (obj is Point)
-        {
-            Point point = obj as Point;
-            return this.X == point.X && this.Y == point.Y;
-        }
-        return false;
+        return obj is Point point && this.X == point.X && this.Y == point.Y;
     }
 
     public override int GetHashCode()
